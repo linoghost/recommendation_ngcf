@@ -3,7 +3,7 @@ import numpy as np
 from sklearn.preprocessing import LabelEncoder
 
 def load_and_process_movielens(file_path, proc_danych):
-    print(f"Wczytywanie pliku CSV MovieLens: {file_path}")
+    print(f"Wczytywanie pliku CSV MovieLens 20M: {file_path}")
     df = pd.read_csv(file_path)
 
     user_col = 'userId'
@@ -11,7 +11,7 @@ def load_and_process_movielens(file_path, proc_danych):
     rating_col = 'rating'
 
     if proc_danych<1:
-        print(f"Redukcja danych o", proc_danych*100, "%")
+        print(f"Redukcja danych do {proc_danych*100} %")
         unique_users = df[user_col].unique()
         
         # Wybieramy losowe 25% użytkowników

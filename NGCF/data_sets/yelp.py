@@ -11,7 +11,7 @@ def load_and_process_yelp(file_path, proc_danych):
     rating_col = 'stars'
 
     if proc_danych < 1:
-        print(f"Redukcja danych o {proc_danych*100} %")
+        print(f"Redukcja danych do {proc_danych*100} %")
         unique_users = df[user_col].unique()
         
         sampled_users = np.random.choice(unique_users, size=max(1, int(len(unique_users)* proc_danych)), replace=False)

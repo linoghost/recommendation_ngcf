@@ -27,7 +27,7 @@ Projekt wymaga środowiska Python oraz biblioteki PyTorch z obsługą CUDA (zale
 
 4. Pobierz zbiory danych:
   * Amazon Reviews 2018 - [link](https://www.kaggle.com/datasets/rogate16/amazon-reviews-2018-full-dataset)
-  * MovieLens - [link](https://www.kaggle.com/datasets/grouplens/movielens-20m-dataset)
+  * MovieLens 20M - [link](https://www.kaggle.com/datasets/grouplens/movielens-20m-dataset)
   * Yelp 2018 Reviews - [link](https://www.kaggle.com/datasets/luisfredgs/yelp-reviews-csv)
 
 5. W folderze NGCF utwórz nowy folder "archive". W nim stwórz podfoldery "amazon_books", "movielens" oraz "yelp" i umieść odpowiednio w nich pobrane pliki.
@@ -36,7 +36,7 @@ Struktura plików powinna wyglądać tak:
 ```bash
 NGCF/
 ├── archive/
-│   └──amazon_books/ 
+│   └──amazon_reviews/ 
 │   │   └──amazon_reviews.csv
 │   │
 │   └──movielens/

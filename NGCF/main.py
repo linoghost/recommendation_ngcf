@@ -75,9 +75,9 @@ def evaluate_methods(model, adj_matrix, test_loader, train_user_dict, k=20):
 
             #recall
             for i in range(users.size(0)):
-                current_tarets = pos_items[i].view(-1)
-                hits_in_k = torch.isin(top_indices[i], current_tarets).sum().float()
-                user_recall = hits_in_k / current_tarets.size(0)
+                current_targets = pos_items[i].view(-1)
+                hits_in_k = torch.isin(top_indices[i], current_targets).sum().float()
+                user_recall = hits_in_k / current_targets.size(0)
                 recall_list.append(user_recall.item()) 
 
     return sum(hr_list)/len(hr_list), sum(mrr_list)/len(mrr_list), sum(ndcg_list)/len(ndcg_list), sum(recall_list)/len(recall_list)
@@ -181,6 +181,7 @@ def train_ngcf(adj_matrix, train_pairs, test_pairs, n_users, n_items, meta, trai
         bpr_loss_csv = f"training_data/{dataset_name}_{int(PROC_DANYCH*100)}_bpr_loss_NO_HNS.csv"
 
     if start_epoch == 0:
+        os.makedirs(os.path.dirname(bpr_loss_csv), exist_ok=True)
         with open(bpr_loss_csv, "w", encoding="utf-8") as f:
             f.write("Epoch,BPR_Loss\n")
 
@@ -419,9 +420,9 @@ def main():
     choice_flag = True
     while(choice_flag):
         print("Wybierz zbiór danych do treningu:")
-        print("1. MovieLens")
+        print("1. MovieLens 20M")
         print("2. Yelp2018")
-        print("3. Amazon Books")
+        print("3. Amazon Reviews 2018")
         dataset_choice = input() 
 
         if dataset_choice == '1':
@@ -433,8 +434,8 @@ def main():
             CSV_PATH = 'archive/yelp/yelp_review.csv'
             choice_flag=False
         elif dataset_choice == "3":
-            DATA_SET = "amazon_books" 
-            CSV_PATH = 'archive/amazon_books/amazon_reviews.csv'
+            DATA_SET = "amazon_reviews" 
+            CSV_PATH = 'archive/amazon_reviews/amazon_reviews.csv'
             choice_flag=False
         else:
             print(f"Błędny wybór :(\n")
@@ -469,7 +470,7 @@ def main():
             train_user_dict[u] = []
         train_user_dict[u].append(i)
 
-    print("Uzyc Hard negative sampling? T/N")
+    print("Uzyc Hard Negative Sampling? T/N")
     hns_response = input().strip().lower()
     path_check = ''
     if hns_response=='n':
