@@ -16,6 +16,7 @@ def load_and_process_amazon_books(file_path, proc_danych):
 
     #odrzucamy wersję bez ocen
     df = df.dropna(subset=[user_col,item_col,rating_col])
+    df = df[~df[user_col].isin(['Amazon Customer', 'Kindle Customer'])].copy()
 
     if proc_danych < 1:
         print(f"Redukcja danych o {proc_danych*100} %")
