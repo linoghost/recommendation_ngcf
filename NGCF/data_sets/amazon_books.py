@@ -5,7 +5,7 @@ from sklearn.preprocessing import LabelEncoder
 
 def load_and_process_amazon_books(file_path, proc_danych):
     print(f"Wczytywanie pliku CSV AmazonBooks: {file_path}")
-    df = pd.read_csv(file_path)
+    df = pd.read_csv(file_path, usecols=['userName', 'itemName', 'rating'])
 
     user_col = 'userName'
     item_col = 'itemName'
