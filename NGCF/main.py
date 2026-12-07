@@ -376,7 +376,14 @@ def evaluate_model(model, adj_matrix, test_pairs, n_users, n_items, train_user_d
     else:
         prefix="NO_HNS"
 
-    plt.title(f'({prefix}) Metryki Ewaluacji Modelu Rekomendacyjnego (@K=20) dla {int(PROC_DANYCH*100)}%, {dataset_name}', fontsize=14)
+    if dataset_name=="movielens":
+            nazwa="MovieLens"
+    elif dataset_name=="yelp":
+        nazwa="Yelp 2018"
+    else:
+        nazwa="Amazon 2018"
+
+    plt.title(f'({prefix}) Metryki Ewaluacji Modelu Rekomendacyjnego (@K=20) dla {int(PROC_DANYCH*100)}%, {nazwa}', fontsize=14)
     plt.ylabel('Wartość', fontsize=12)
     plt.ylim(0, max(values) + 0.1) 
     plt.grid(axis='y', linestyle='--', alpha=0.7)
@@ -386,6 +393,13 @@ def evaluate_model(model, adj_matrix, test_pairs, n_users, n_items, train_user_d
 
 
 def plot_training_loss(epoch_losses, use_hns, dataset_name):
+    if dataset_name=="movielens":
+        nazwa="MovieLens"
+    elif dataset_name=="yelp":
+        nazwa="Yelp 2018"
+    else:
+        nazwa="Amazon 2018"
+
     prefix = ''
     if use_hns:
         prefix="HNS"
@@ -395,7 +409,7 @@ def plot_training_loss(epoch_losses, use_hns, dataset_name):
     plt.figure(figsize=(10, 5))
     plt.plot(range(1, len(epoch_losses) + 1), epoch_losses, marker='o', color='#2c3e50', linestyle='-', linewidth=2)
     
-    plt.title(f'({prefix}) Krzywa uczenia (BPR Loss) dla {PROC_DANYCH*100} %, {dataset_name}', fontsize=14)
+    plt.title(f'({prefix}) Krzywa uczenia (BPR Loss) dla {PROC_DANYCH*100} %, {nazwa}', fontsize=14)
     plt.xlabel('Epoka', fontsize=12)
     plt.ylabel('Średni Loss', fontsize=12)
     plt.grid(True, which='both', linestyle='--', alpha=0.5)
@@ -426,15 +440,15 @@ def main():
         dataset_choice = input() 
 
         if dataset_choice == '1':
-            DATA_SET = 'MovieLens' 
+            DATA_SET = 'movielens' 
             CSV_PATH = 'archive/movielens/rating.csv'
             choice_flag=False
         elif dataset_choice == '2':
-            DATA_SET = "Yelp 2018" 
+            DATA_SET = "yelp" 
             CSV_PATH = 'archive/yelp/yelp_review.csv'
             choice_flag=False
         elif dataset_choice == "3":
-            DATA_SET = "Amazon 2018" 
+            DATA_SET = "amazon_books" 
             CSV_PATH = 'archive/amazon_books/amazon_reviews.csv'
             choice_flag=False
         else:
