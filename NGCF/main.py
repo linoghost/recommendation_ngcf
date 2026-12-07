@@ -402,7 +402,8 @@ def plot_training_loss(epoch_losses, use_hns, dataset_name):
     
     
     for i, loss in enumerate(epoch_losses):
-        plt.annotate(f'{loss:.4f}', (i+1, epoch_losses[i]), textcoords="offset points", xytext=(0,10), ha='center')
+        if i == 0 or ((i + 1) % 5 == 0 and i < len(epoch_losses) - 2) or i == len(epoch_losses) - 1:
+            plt.annotate(f'{loss:.4f}', (i+1, epoch_losses[i]), textcoords="offset points", xytext=(0,10), ha='center')
 
     aktualna_data = time.strftime("%Y-%m-%d_%H-%M")
 
