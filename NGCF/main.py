@@ -426,15 +426,15 @@ def main():
         dataset_choice = input() 
 
         if dataset_choice == '1':
-            DATA_SET = 'movielens' 
+            DATA_SET = 'MovieLens' 
             CSV_PATH = 'archive/movielens/rating.csv'
             choice_flag=False
         elif dataset_choice == '2':
-            DATA_SET = "yelp" 
+            DATA_SET = "Yelp 2018" 
             CSV_PATH = 'archive/yelp/yelp_review.csv'
             choice_flag=False
         elif dataset_choice == "3":
-            DATA_SET = "amazon_books" 
+            DATA_SET = "Amazon 2018" 
             CSV_PATH = 'archive/amazon_books/amazon_reviews.csv'
             choice_flag=False
         else:
