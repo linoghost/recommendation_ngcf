@@ -3,8 +3,8 @@ import numpy as np
 from sklearn.preprocessing import LabelEncoder
 
 
-def load_and_process_amazon_books(file_path, proc_danych):
-    print(f"Wczytywanie pliku CSV AmazonBooks: {file_path}")
+def load_and_process_amazon_reviews(file_path, proc_danych):
+    print(f"Wczytywanie pliku CSV Amazon Reviews 2018: {file_path}")
     df = pd.read_csv(file_path, usecols=['userName', 'itemName', 'rating'])
 
     user_col = 'userName'
@@ -19,7 +19,7 @@ def load_and_process_amazon_books(file_path, proc_danych):
     df = df[~df[user_col].isin(['Amazon Customer', 'Kindle Customer'])].copy()
 
     if proc_danych < 1:
-        print(f"Redukcja danych o {proc_danych*100} %")
+        print(f"Redukcja danych do {proc_danych*100} %")
         unique_users = df[user_col].unique()
         
         sampled_users = np.random.choice(unique_users, size=max(1, int(len(unique_users)* proc_danych)), replace=False)
